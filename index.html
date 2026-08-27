@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amna 💌</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff9a76, #ff6b6b, #ffb347, #ff6f91);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+    font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 40px 30px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(255, 105, 150, 0.3);
+    position: relative;
+    z-index: 2;
+    animation: popIn 1s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  h1 {
+    color: #e8452c;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+  }
+
+  .heart {
+    font-size: 2.5rem;
+    animation: beat 1.3s infinite;
+    display: inline-block;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    40% { transform: scale(1); }
+  }
+
+  p.msg {
+    color: #7a4b57;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 20px 0;
+  }
+
+  .btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 14px 28px;
+    background: #e8452c;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 8px 20px rgba(232, 69, 44, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(232, 69, 44, 0.5);
+  }
+
+  .music-note {
+    position: fixed;
+    bottom: -10%;
+    font-size: 1.5rem;
+    color: #ff6f91;
+    opacity: 0.8;
+    animation: floatUp linear infinite;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .signature {
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: #b85c72;
+    font-style: italic;
+  }
+
+  audio {
+    display: none;
+  }
+
+  .music-toggle {
+    margin-top: 18px;
+    font-size: 0.85rem;
+    color: #e8452c;
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="heart">🍓🍊</div>
+  <h1>Meri pyari baby,</h1>
+  <p class="msg">
+    I hope this parcel brings a beeegggg smile on ur face, and I hope
+    it shows how much I'm in love with you.
+  </p>
+
+  <h1 style="font-size:2.2rem;">I LOVE YOU MORE 💖</h1>
+
+  <p class="msg">
+    Now go press play and enjoy this while you unwrap it 👇
+  </p>
+
+  <a class="btn" href="https://youtu.be/JijO0SsKamk" target="_blank" rel="noopener noreferrer">
+    ▶ youtube video
+  </a>
+
+  <br>
+  <button class="music-toggle" onclick="toggleMusic()">🎵 Toggle background music</button>
+  <audio id="bg-music" loop>
+  <source src="Love-Story.mp3" type="audio/mpeg">
+</audio>
+    <!-- <source src="your-song.mp3" type="audio/mpeg"> -->
+  </audio>
+
+  <p class="signature">— always yours 🐝</p>
+</div>
+
+<script>
+  // Floating hearts / music notes background
+  const symbols = ["🍓","🍊","💗","💕","🎶","✨","💌"];
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement("div");
+    el.classList.add("music-note");
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = 6 + Math.random() * 8 + "s";
+    el.style.animationDelay = Math.random() * 6 + "s";
+    document.body.appendChild(el);
+  }
+
+  function toggleMusic() {
+    const audio = document.getElementById("bg-music");
+    if (audio.paused) {
+      audio.play().catch(() => alert("Add your music file first! Look for the <source> tag in the HTML and put your song's filename there."));
+    } else {
+      audio.pause();
+    }
+  }
+</script>
+
+</body>
+</html>
